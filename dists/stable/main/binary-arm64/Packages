@@ -1,0 +1,15 @@
+Package: seni
+Version: 0.1.6
+Architecture: arm64
+Maintainer: Hồng Kaka <hong98@cui.vn>
+Installed-Size: 6784
+Filename: pool/main/seni_0.1.6_arm64.deb
+Size: 2884032
+MD5sum: d41e4d70e03d69496dbb69bb4b18a01c
+SHA1: c112b09052fdde05c620250aafa78ce6670476ab
+SHA256: 42b8b086d6a0e812c2ed7221eede947d54d58ee20006a6136269f63cd0c1aac0
+Section: admin
+Priority: optional
+Homepage: https://github.com/Hong98/seni
+Description: Ứng dụng Giám sát & Quản lý hệ thống Linux viết bằng Go
+

@@ -1,13 +1,13 @@
 Package: seni
-Version: 0.7.0
+Version: 0.8.0
 Architecture: amd64
 Maintainer: Hồng Kaka <hong98@cui.vn>
 Installed-Size: 9088
-Filename: pool/main/seni_0.7.0_amd64.deb
-Size: 3835028
-MD5sum: e6096fe88607b42ed5ca5736dacbd1f2
-SHA1: 4a5ecb18135bb15b3ae41c038c8974ad6d7adb9e
-SHA256: 2aa3ce626dabb437a000ba7a119f6b9f4fce81007cf4e142222205fb748d955e
+Filename: pool/main/seni_0.8.0_amd64.deb
+Size: 3834758
+MD5sum: 4765b9570c6f718a95263899dbfcf867
+SHA1: 3ef853069c7df4b808a4e1098281a574d5cbcc46
+SHA256: 98adb470222691089a7a8d18edc0285e509c78942e98aa440cc663eea4cc5e39
 Section: admin
 Priority: optional
 Homepage: https://github.com/Hong98/seni

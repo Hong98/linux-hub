@@ -1,0 +1,275 @@
+# Changelog
+
+## v0.22.0 — 2026-12-22 10:28 UTC
+- Bổ sung tích hợp **Redis Cache & Log** (thuần Go RESP client, không thêm dependency ngoài) nhằm **giảm ghi xuống SSD**:
+  - Chuyển lưu **Audit Log** (`seni:audit:logs`), báo cáo **Docker Image Updates** (`seni:docker:updates`) và cache **Docker Status** (`seni:docker:status`) sang Redis / RAM (tự fallback RAM khi mất kết nối Redis, không ghi dồn xuống SSD).
+  - Bổ sung khung cấu hình **Redis Cache & Log** trong **Cài đặt → Cấu hình** (bật/tắt, địa chỉ, mật khẩu, DB, kiểm tra kết nối `PING`, xem bộ nhớ & số key, xóa cache `seni:*`).
+
+## v0.21.1 — 2026-12-22 10:18 UTC
+- Tối ưu tốc độ chuyển tab tức thì: áp dụng cơ chế **`keep-alive`** (ẩn bằng `hidden` thay vì hủy component khi chuyển tab, giữ nguyên phiên Terminal và thư mục File Manager), cache bất đồng bộ `docker stats` (TTL 10 giây) để tránh chặn `/api/docker`, và chỉ gọi API đúng theo sub-tab đang mở trong **Bảo mật & Users** và **Tiện ích Hệ thống**.
+
+## v0.21.0 — 2026-12-22 09:46 UTC
+- **Nâng cấp Docker:** hiển thị `CPU / RAM` từng container đang chạy (`docker stats`), bổ sung nút **Dọn dẹp (Prune)**, **Console (`exec`)** trực tiếp trong popup Terminal và nút **Gán Domain** nhanh sang Reverse Proxy.
+- **Nâng cấp Reverse Proxy (Nginx):** hỗ trợ xem **Access / Error Log**, chỉnh sửa trực tiếp file `.conf` (tự kiểm tra `nginx -t` & hoàn tác nếu lỗi), cấu hình **HTTP Basic Auth**, hiển thị hạn chứng chỉ SSL và nút **Gia hạn SSL** (`certbot renew`).
+- **Bảo mật & Users:** bổ sung quản lý **Fail2ban** (xem Jail, danh sách IP bị chặn, gỡ chặn, cài nhanh), **Cấu hình SSH** (`/etc/ssh/sshd_config` kèm `sshd -t`), **Nhật ký thao tác (Audit Log)** và **Xác thực 2 bước (2FA TOTP)** cho tài khoản Admin Seni.
+- **Sao lưu & Cảnh báo Telegram mở rộng:** thêm mục **Sao lưu (Backup)** `.tar.gz` (tạo, tải về, khôi phục, xóa) và mở rộng cảnh báo Telegram cho Container dừng đột ngột, Systemd lỗi, Docker Image có bản mới và SSL sắp hết hạn (`< 14` ngày).
+- **Tiện ích Hệ thống:** bổ sung **Công cụ Mạng** (`ping`, `dns`, `traceroute`, kiểm tra TCP Port) và **Tối ưu Kernel** (bật/tắt `TCP BBR`, chỉnh `vm.swappiness`).
+
+## v0.20.2 — 2026-12-22 05:08 UTC
+- Thêm tên miền `seni-dev.cui.vn` vào `server.allowedHosts` trong cấu hình Vite dev (`frontend/vite.config.ts`).
+
+## v0.20.1 — 2026-12-22 04:58 UTC
+- Bổ sung hiển thị **Changelog** trực tiếp trong mục **Cài đặt → Cập nhật Seni**: tự động xuất bản kèm `seni-changelog.md` sang kho công khai `Hong98/linux-hub` trong workflow phát hành và đọc các mục thay đổi tương ứng trên Web UI.
+
+## v0.20.0 — 2026-12-22 04:43 UTC
+- Bổ sung mục **Reverse Proxy (Nginx)** trong nhóm **Quản trị**:
+  - Hỗ trợ cài đặt nhanh Nginx & Certbot nếu máy chủ chưa có.
+  - Thêm/sửa/bật/tắt/xóa cấu hình gán Domain cho Docker hoặc dịch vụ nội bộ, tự chọn nhanh từ các Listening Ports đang mở, hỗ trợ WebSocket và kiểm tra `nginx -t` trước khi reload.
+  - Tích hợp cấp/gia hạn chứng chỉ **SSL (HTTPS)** miễn phí qua Let's Encrypt (`certbot --nginx`).
+
+## v0.19.0 — 2026-12-21 11:25 UTC
+- Bổ sung tính năng **tự động kiểm tra cập nhật Docker Images mỗi ngày**: tự động đối chiếu digest từ Registry (`HEAD /v2/.../manifests/...`) theo chu kỳ 24 giờ, lưu cache kết quả, hiển thị huy hiệu **Có bản mới**, nút **Kiểm tra cập nhật** thủ công và tùy chọn **Cập nhật (Pull bản mới)** trong menu 3 chấm của Image.
+
+## v0.18.3 — 2026-12-21 09:13 UTC
+- Gom toàn bộ nút thao tác trong các bảng **Docker** (`Containers`, `Images`, `Volumes`, `Compose`) vào menu **3 chấm (`⋮`)** nằm cùng hàng bên phải trên cả PC và di động.
+
+## v0.18.2 — 2026-12-21 08:59 UTC
+- Tự động đọc danh sách `ExposedPorts` của Docker Image khi bấm **Cài đặt** để điền sẵn vào ô **Port Mapping** (dạng `<port>:<port>`) trong hộp thoại **Tạo Container**.
+
+## v0.18.1 — 2026-12-21 08:44 UTC
+- Bổ sung popup **Chi tiết Docker Hub Image** khi bấm vào tên Image trong kết quả tìm kiếm (hiển thị mô tả, số sao, lượt tải, danh sách phiên bản/tags kèm dung lượng, kiến trúc và nút **Pull** từng tag) thay vì chuyển trang sang Docker Hub.
+
+## v0.18.0 — 2026-12-21 08:35 UTC
+- Bổ sung tính năng **xem chi tiết Docker Image**: bấm vào tên Image trong danh sách để mở hộp thoại hiển thị đầy đủ thông số (`docker image inspect`: ID, OS/Kiến trúc, Dung lượng, WorkingDir, Entrypoint, Cmd, Exposed Ports, Volumes, Env, Labels) kèm nút **Cài đặt**; bấm vào tên Image ở kết quả tìm kiếm để mở trang Docker Hub.
+
+## v0.17.9 — 2026-12-21 08:21 UTC
+- Đặt nút **Pull** nằm cùng hàng ngang với tên Image trong danh sách kết quả tìm kiếm Docker Hub.
+
+## v0.17.8 — 2026-12-21 08:12 UTC
+- Tinh gọn hộp thoại **Tìm & Tải Docker Image**: bỏ nút **Chọn** và khung nhập **Tên Image cần Pull** ở phía dưới, giữ lại nút **Pull** trực tiếp trên từng kết quả tìm kiếm.
+
+## v0.17.7 — 2026-12-21 08:11 UTC
+- Cải thiện trải nghiệm nút **Chọn** trong hộp thoại **Tìm & Tải Docker Image**: tự động focus vào ô **Tên Image cần Pull** và hiển thị thông báo toast xác nhận.
+
+## v0.17.6 — 2026-12-21 07:57 UTC
+- Sửa lỗi vỡ khung (tràn chiều ngang) trên màn hình di động ở hộp thoại **Tìm & Tải Docker Image**.
+
+## v0.17.5 — 2026-12-21 07:55 UTC
+- Sửa lỗi màn hình trắng sau khi đăng nhập trên môi trường dev do đặt `useEffect` khóa cuộn Mobile Drawer sau câu lệnh `return` sớm theo trạng thái `auth`.
+
+## v0.17.4 — 2026-12-21 07:52 UTC
+- Sửa lỗi không thể cuộn thanh điều hướng bên trái khi danh sách menu dài vượt chiều cao màn hình (bổ sung `overflow-y-auto overscroll-contain` và khóa cuộn trang nền khi mở Mobile Drawer).
+
+## v0.17.3 — 2026-12-21 07:42 UTC
+- Nâng cấp mục **Docker Images**: thêm hộp thoại **Tìm & Pull Image** hỗ trợ tìm kiếm trực tiếp trên Docker Hub trước khi tải, đồng thời bổ sung nút **Cài đặt** ngay trên từng Image đã pull để mở nhanh form tạo Container.
+
+## v0.17.2 — 2026-12-21 07:37 UTC
+- Sửa lỗi lệch tên trường JSON ở mục **Tiện ích Hệ thống** (`Chẩn đoán`, `Swap & Ổ đĩa`, `Cấu hình & Nguồn`) khiến cột Hạng mục, Chi tiết và thông tin Swap/phân vùng không hiển thị.
+
+## v0.17.1 — 2026-12-21 07:15 UTC
+- Gom toàn bộ các nút thao tác từng dòng trong **Quản lý Tệp (File Manager)** vào menu **3 chấm (`⋮`)** gọn gàng hơn.
+
+## v0.17.0 — 2026-12-21 07:08 UTC
+- Nâng cấp toàn diện **Quản lý Tệp (File Manager)**: bổ sung **Sao chép**, **Di chuyển**, **Phân quyền (Chmod)** (hỗ trợ đệ quy cho thư mục), **Xem chi tiết** (`owner:group`, quyền bát phân, kích thước, thời gian sửa đổi), **Nhảy nhanh theo đường dẫn**, và **Chọn nhiều mục** để sao chép/di chuyển/xóa hàng loạt.
+
+## v0.16.4 — 2026-12-21 06:23 UTC
+- Sửa lỗi nút đóng `X` trên Mobile Drawer đè lên huy hiệu `Linux` ở đầu thanh điều hướng bên trái.
+
+## v0.16.3 — 2026-12-21 06:21 UTC
+- Gỡ bỏ khung trạng thái `Agent đang hoạt động` ở cuối thanh điều hướng bên trái.
+
+## v0.16.2 — 2026-12-21 06:20 UTC
+- Đổi tên mục **Cấu hình & Cảnh báo** trong sub menu **Cài đặt** thành **Cấu hình**.
+
+## v0.16.1 — 2026-12-21 06:18 UTC
+- Tách mục **Cập nhật Seni** thành sub menu riêng trong nhóm **Cài đặt** (`Cấu hình & Cảnh báo` và `Cập nhật Seni`), đồng bộ cả menu trái và thanh ReUI Line Tabs ngang.
+
+## v0.16.0 — 2026-12-21 05:59 UTC
+- Bổ sung **Quản lý Người dùng Linux** (`Bảo mật & Users`): liệt kê tài khoản (`UID >= 1000` & `root`), tạo tài khoản mới, đổi mật khẩu, bật/tắt quyền `sudo`, khóa/mở khóa và xóa tài khoản.
+- Bổ sung **Tiện ích Hệ thống** (`Chẩn đoán`, `Swap & Ổ đĩa`, `Cấu hình & Nguồn`): kiểm tra nhanh sức khỏe máy chủ (System Doctor), xem danh sách ổ đĩa `lsblk`, tạo/xóa `/swapfile`, chỉnh sửa Hostname/Timezone/DNS và khởi động lại máy chủ.
+- Nâng cấp **Quản lý Tệp (File Manager)**: hỗ trợ tìm kiếm nhanh trong thư mục, nén tệp/thư mục sang `.zip` hoặc `.tar.gz` và giải nén `.zip` / `.tar.gz` / `.tgz`.
+- Tăng cường bảo vệ mã nguồn khi biên dịch: tích hợp `garble` (`-literals -tiny`) kết hợp `-trimpath -ldflags="-s -w"` để làm rối tên hàm/package, mã hóa chuỗi ký tự và xóa đường dẫn build khỏi binary Go; tắt `sourcemap` ở Vite production build.
+
+## v0.15.1 — 2026-12-20 02:17 UTC
+- Sửa lỗi HTTP 404 khi kiểm tra cập nhật Seni trên Web UI (do repo `Hong98/seni` ở chế độ Private) bằng cách đọc phiên bản mới nhất trực tiếp từ kho APT công khai (`hong98.github.io/linux-hub`).
+
+## v0.15.0 — 2026-12-20 02:04 UTC
+- Bổ sung mục **Phiên bản & Cập nhật Seni** trên trang **Cài đặt & Cảnh báo**: hiển thị phiên bản hiện tại, kiểm tra bản phát hành mới nhất từ GitHub và tự động cập nhật Seni trực tiếp qua Web UI kèm theo dõi nhật ký.
+
+## v0.14.0 — 2026-12-20 01:58 UTC
+- Bổ sung **Quản lý Tệp (File Manager)**: duyệt thư mục, xem/sửa trực tiếp tệp cấu hình, tạo mới, đổi tên, xóa, tải lên và tải xuống.
+- Bổ sung **Quản lý Cron Jobs**: xem, thêm (kèm mẫu lịch nhanh), sửa, bật/tắt và xóa tác vụ `crontab`.
+- Bổ sung **Cập nhật OS (`apt` / `dnf` / `yum` / `apk`)**: kiểm tra gói có bản cập nhật và nâng cấp hệ thống ngay trên Web UI kèm log trực tiếp.
+- Bổ sung **Nhật ký & SSH**: xem `journalctl` lọc theo mức độ/unit, quản lý SSH Public Key (`/root/.ssh/authorized_keys`) và lịch sử đăng nhập (`last`), đồng bộ submenu trái với ReUI Line Tabs ngang.
+
+## v0.13.2 — 2026-12-20 01:44 UTC
+- Đổi tên mục điều hướng và tiêu đề trang `Web Terminal` thành `Terminal`.
+
+## v0.13.1 — 2026-12-20 00:52 UTC
+- Tăng tỉ lệ hiển thị gốc trên màn hình PC (`>= 768px`) lên `18px` cho to rõ, dễ nhìn hơn; giữ nguyên `14px` trên di động.
+
+## v0.13.0 — 2026-12-20 00:42 UTC
+- Bổ sung quản lý **Docker Compose** (Stacks): tạo/sửa file `docker-compose.yml` tại `/var/lib/seni/compose/<name>`, chạy `Up (-d)`, `Restart`, `Down`, xem `Logs` và `Xóa` stack; đồng bộ cả ở submenu trái và thanh **Line Tabs** ngang.
+
+## v0.12.7 — 2026-12-20 00:39 UTC
+- Bỏ giới hạn chiều cao cuộn riêng bên trong các bảng ở **Tiến trình**, **Dịch vụ Systemd** và **Tường lửa** để hiển thị toàn trang tự nhiên.
+
+## v0.12.6 — 2026-12-20 00:33 UTC
+- Tự động cuộn căn giữa tab đang chọn trong `TabsList` (`tabs.tsx`) để các tab ở rìa như `Networks` không bị khuất khi chọn trên màn hình nhỏ.
+
+## v0.12.5 — 2026-12-20 00:31 UTC
+- Đồng bộ cả hai chiều giữa submenu bên trái và **Line Tabs** ngang ở trang **Tiến trình** & **Docker** (chọn ở tab ngang hay menu trái đều đồng bộ tức thì).
+- Thêm `.no-scrollbar` ẩn thanh cuộn cho thanh tab ngang nhưng vẫn cho phép vuốt/cuộn mượt trên màn hình nhỏ.
+
+## v0.12.4 — 2026-12-20 00:28 UTC
+- Đưa 4 mục của **Docker** (`Containers`, `Images`, `Volumes`, `Networks`) thành submenu xổ xuống ở menu trái; tự động mở rộng khi đang chọn mục con và đóng gọn khi chuyển sang tab khác.
+
+## v0.12.3 — 2026-12-20 00:25 UTC
+- Tự động đóng submenu **Tiến trình** ở menu trái khi chuyển sang các tab khác không thuộc submenu này; chỉ giữ mở khi đang xem `Tiến trình hệ thống` hoặc `Listening Ports`.
+
+## v0.12.2 — 2026-12-19 23:33 UTC
+- Chuyển thanh tab **Docker** sang kiểu **ReUI Line Tabs** (`variant="line"` kèm icon + badge đếm trên 1 hàng ngang có gạch chân nổi bật) và sửa selector `data-[state=active]` trong `tabs.tsx` cho Tailwind v4.
+
+## v0.12.1 — 2026-12-19 23:28 UTC
+- Sửa lỗi layout `Tabs` trong `tabs.tsx` khiến thanh tab và nội dung bị xếp ngang cạnh nhau, đồng thời chia tab `Docker` thành lưới 2x2 cân đối trên di động và 1 hàng ngang gọn trên PC.
+
+## v0.12.0 — 2026-12-19 23:25 UTC
+- Mở rộng toàn diện chức năng **Quản lý Docker**: thêm **Tạo Container** (`docker run -d` với Tên, Image, Port, Volume, Biến môi trường, Chính sách Restart), **Xóa Container**, **Pull / Xóa Image**, **Xóa Volume** và xem danh sách **Networks** theo dạng 4 tab (`Containers`, `Images`, `Volumes`, `Networks`).
+
+## v0.11.1 — 2026-12-19 23:06 UTC
+- Tối ưu hiệu năng khi mở popup (`AlertDialog`, `Dialog`, mobile drawer): bỏ hiệu ứng `backdrop-blur` gây nặng GPU, bỏ `animate-ping` chạy liên tục ở nền và bọc `React.memo` cho các tab con để tránh re-render theo chu kỳ 2.5s của `fetchStats()`.
+
+## v0.11.0 — 2026-12-19 23:04 UTC
+- Thay thế toàn bộ hộp thoại `confirm()` / `alert()` mặc định của trình duyệt bằng **Popup xác nhận (`AlertDialog` / `ConfirmDialog`)** và **Toast thông báo (`Sonner`)** đồng bộ theo chuẩn ReUI / shadcn trên tất cả các trang quản trị (`Tiến trình`, `Dịch vụ Systemd`, `Tường lửa`, `Docker`, `Cài đặt & Cảnh báo`).
+
+## v0.10.0 — 2026-12-19 02:51 UTC
+- Bổ sung chức năng **Cài đặt Docker** / **Khởi động Docker** trực tiếp trên Web UI kèm khung theo dõi nhật ký cài đặt theo thời gian thực (`/api/docker/install`, `/api/docker/install/status`).
+- Sửa lại đường dẫn điều khiển Docker container (`/api/docker/control`) và tham số lấy log (`lines`) trên giao diện `DockerTab` cho khớp với backend.
+
+## v0.9.12 — 2026-12-19 02:46 UTC
+- Lưu tab hiện tại vào `sessionStorage` để giữ nguyên tab khi tải lại trang (F5/Reload); tự động mở tab **Tổng quan** khi mở phiên mới hoặc đăng nhập mới.
+
+## v0.9.11 — 2026-12-19 02:42 UTC
+- Sửa lỗi **Web Terminal** ngắt kết nối ngay: sửa đúng đường dẫn `/api/ws/terminal`, gửi dữ liệu bàn phím trực tiếp thay vì bọc JSON, và xử lý `ArrayBuffer` (`Uint8Array`) cho luồng dữ liệu nhị phân từ PTY.
+
+## v0.9.10 — 2026-12-19 02:35 UTC
+- Cho phép bấm vào tên máy chủ trên thanh header hoặc logo `Seni` để quay nhanh về tab **Tổng quan**.
+
+## v0.9.9 — 2026-12-19 02:28 UTC
+- Giữ nguyên các nhóm menu trái (`Giám sát`, `Quản trị`, `Hệ thống`) như cũ và chuyển mục **Tiến trình** thành submenu xổ xuống gồm 2 mục con: **Tiến trình hệ thống** & **Listening Ports**.
+
+## v0.9.8 — 2026-12-19 02:26 UTC
+- Chuyển các nhóm điều hướng ở menu trái (`Giám sát`, `Quản trị`, `Hệ thống`) sang dạng **submenu xổ xuống** có hiệu ứng đóng/mở mượt mà và đường kẻ nhánh phân cấp.
+
+## v0.9.7 — 2026-12-19 02:21 UTC
+- Tăng lại cỡ chữ gốc lên `16px` trên màn hình PC (`>= 768px`) và giữ nguyên `14px` trên di động.
+
+## v0.9.6 — 2026-12-19 02:14 UTC
+- Bổ sung hướng dẫn lệnh `seni dev on | off | status` vào `README.md`.
+
+## v0.9.5 — 2026-12-19 00:42 UTC
+- Bổ sung lệnh CLI `seni dev on | off | status` giúp tự động bật/tắt Vite dev server (cổng `4321`), tự proxy `/api` về port Seni hiện tại và tự mở/đóng port tường lửa tương ứng.
+
+## v0.9.4 — 2026-12-19 00:40 UTC
+- Bổ sung cấu hình dev server trên cổng `4321` kèm proxy `/api` (hỗ trợ WebSocket) về backend Seni trong `frontend/vite.config.ts` để test nóng (HMR).
+
+## v0.9.3 — 2026-12-19 00:36 UTC
+- Thiết kế lại danh sách rule trên trang **Quản lý Tường lửa** bằng `Frame` + `Table` (cột số thứ tự, nội dung rule, thao tác căn phải) đồng bộ với trang **Tiến trình**.
+
+## v0.9.2 — 2026-12-19 00:34 UTC
+- Đổi tên mục điều hướng và tiêu đề trang `Tiến trình & Port` thành `Tiến trình`.
+
+## v0.9.1 — 2026-12-19 00:32 UTC
+- Tối ưu bố cục danh sách và nút thao tác trên trang **Dịch vụ Systemd** & **Docker**: hiển thị dạng thẻ gọn trên điện thoại, căn 1 hàng ngang kèm icon trên máy tính và chỉ hiển thị nút phù hợp với trạng thái (`Start` khi dừng; `Restart` + `Stop` khi đang chạy).
+
+## v0.9.0 — 2026-12-19 00:15 UTC
+- Tích hợp chính thức hệ thống component **ReUI (`@reui`)** và **shadcn/ui** (`Frame`, `FramePanel`, `Badge`, `Alert`, `Tabs`, `Skeleton`, `Separator`, `Dialog`, `Table`, `Switch`, `Progress`, `Button`, `Input`) qua `components.json` và `tw-animate-css`.
+- Thiết kế lại toàn bộ các trang quản trị (Đăng nhập, Tổng quan, Tiến trình & Port, Dịch vụ Systemd, Tường lửa, Docker, Web Terminal, Cài đặt) theo phong cách hiện đại với hiệu ứng chuyển cảnh mượt mà.
+
+## v0.8.2 — 2026-12-18 23:32 UTC
+- Bổ sung hiệu ứng chuyển cảnh mượt mà khi chuyển tab, đóng/mở hộp thoại nhật ký, trượt menu mobile, phản hồi nút bấm (`active:scale`), biểu đồ chuyển động mượt, skeleton loading và chỉ báo trạng thái Live.
+
+## v0.8.1 — 2026-12-18 23:30 UTC
+- Thu nhỏ cỡ chữ gốc (`14px`) và tinh chỉnh khoảng cách Card, Table, Sidebar, Header cho gọn gàng, mật độ hiển thị cân đối hơn.
+
+## v0.8.0 — 2026-12-18 23:18 UTC
+- Thiết kế lại toàn bộ giao diện Web UI theo phong cách **Vercel / Linear** tối giản, độ tương phản cao (Sáng `#FAFAFA`/`#FFFFFF`/`#09090B` và Tối `#09090B`/`#111113`/`#FAFAFA`), dùng `tabular-nums` cho số liệu realtime và bảng màu biểu đồ sắc nét.
+
+## v0.7.0 — 2026-12-18 20:10 UTC
+- Thiết kế lại toàn bộ giao diện Web UI theo phong cách tối giản tông giấy ấm (nền `#F5F4EF`, thẻ trắng viền mảnh `#E6E3DA`, điểm nhấn cam đất `#C86D51`, thanh tiến trình mảnh và badge dạng pill) kèm chế độ Tối tông ấm đồng bộ.
+- Gom khối thông số máy chủ trên trang Tổng quan thành bảng thông số liền mạch với đường kẻ phân tách mảnh.
+
+## v0.6.1 — 2026-12-18 16:52 UTC
+- Hỗ trợ hiển thị nút **Xóa** rule tường lửa trên Web UI cho cả `iptables` và `firewalld` (trước đó chỉ nhận diện định dạng của `ufw`).
+
+## v0.6.0 — 2026-12-18 05:35 UTC
+- Chuyển toàn bộ giao diện Web UI sang **React + Tailwind CSS** kết hợp **ReUI & shadcn** (Radix UI, Lucide Icons, Chart.js, xterm.js) đóng gói trực tiếp vào binary Go không phụ thuộc CDN.
+- Cập nhật quy trình build trên `Makefile` và GitHub Actions tự động biên dịch frontend trước khi build binary và gói `.deb` / `.rpm`.
+
+## v0.5.4 — 2026-12-18 05:25 UTC
+- Bỏ hiển thị port khỏi thanh header và chuyển xuống mục `Tổng quan Hệ thống`.
+
+## v0.5.3 — 2026-12-18 05:05 UTC
+- Chuẩn hóa toàn bộ giao diện Web UI sang thành phần gốc của **DaisyUI** (`card`, `stats`, `navbar`, `breadcrumbs`, `menu`, `join`, `table-zebra`, `modal`) và loại bỏ CSS tùy chỉnh.
+
+## v0.5.2 — 2026-12-18 05:03 UTC
+- Thiết kế lại menu trái bằng thành phần `menu` của **DaisyUI** kết hợp bộ icon **Lucide**, phân nhóm rõ ràng (`Giám sát`, `Quản trị`, `Hệ thống`).
+
+## v0.5.1 — 2026-12-18 05:01 UTC
+- Hiển thị thông báo chi tiết hơn trong `seni update` (phiên bản hiện tại, đang ở bản mới nhất hay đã cập nhật từ phiên bản cũ lên phiên bản mới).
+
+## v0.5.0 — 2026-12-18 04:56 UTC
+- Thiết kế lại giao diện Web UI theo phong cách **Cloudflare Dashboard** (tông sáng tinh gọn, điểm nhấn cam `#F38020`, biểu đồ dạng vùng và nút chuyển đổi Sáng / Tối).
+
+## v0.4.0 — 2026-12-18 04:48 UTC
+- Nâng cấp toàn bộ giao diện Web UI sang **Tailwind CSS + DaisyUI** với thanh điều hướng đa tab và biểu đồ realtime (Chart.js).
+- Bổ sung trang quản lý **Tiến trình & Port** (Kill process, Listening ports), **Dịch vụ Systemd** (Start/Stop/Restart/Logs), **Web Terminal** (`xterm.js` + WebSocket PTY), **Tường lửa**, **Docker** và **Cảnh báo Telegram**.
+
+## v0.3.0 — 2026-12-18 04:33 UTC
+- Bổ sung các lệnh CLI: `seni top` (`ps`), `seni doctor`, `seni firewall`, `seni enable`, `seni disable`, `seni reset` và hiển thị `seni help` trong hướng dẫn.
+
+## v0.2.1 — 2026-12-18 04:30 UTC
+- Đổi lệnh CLI `seni passwd` thành `seni password`.
+
+## v0.2.0 — 2026-12-18 04:18 UTC
+- Mở rộng bộ lệnh CLI: `seni start`, `seni stop`, `seni restart`, `seni logs`, `seni info`, `seni url`.
+- Bổ sung lệnh `seni update` tự động cập nhật qua kho APT / DNF hoặc tải binary mới nhất từ GitHub Releases.
+
+## v0.1.10 — 2026-12-18 04:15 UTC
+- Nhắc người dùng chạy kèm `sudo` khi thực thi `seni status`, `seni port`, `seni passwd` bằng tài khoản không có quyền root.
+
+## v0.1.9 — 2026-12-18 04:00 UTC
+- Đồng bộ phép đo % CPU tổng và từng nhân trong cùng một chu kỳ lấy mẫu (`collectCPU`).
+- Loại trừ các hệ thống tệp ảo (`efivarfs`, `bpf`, `securityfs`, `nsfs`) khỏi danh sách Ổ lưu trữ.
+
+## v0.1.8 — 2026-12-18 03:50 UTC
+- Tự động xóa rule port cũ khỏi tường lửa (`ufw`, `firewalld`, `iptables`) khi đổi port trên Dashboard, qua CLI `seni port` hoặc khi gỡ cài đặt `seni uninstall`.
+
+## v0.1.7 — 2026-12-18 02:50 UTC
+- Chuẩn hóa lệnh thêm kho APT & DNF trong `README.md` thành lệnh nối `&&` kèm `--yes` để tránh lỗi khi copy–paste qua SSH.
+
+## v0.1.6 — 2026-12-18 02:24 UTC
+- Đổi đường dẫn kho gói APT & DNF sang `Linux Hub` (`Hong98/linux-hub`, `https://hong98.github.io/linux-hub`).
+
+## v0.1.5 — 2026-12-18 02:16 UTC
+- Cập nhật đường dẫn kho gói APT & DNF sang `Hong98/linux` (`https://hong98.github.io/linux`).
+
+## v0.1.4 — 2026-12-18 02:15 UTC
+- Tự động đẩy gói `.deb` & `.rpm` kèm chữ ký GPG lên kho gói GitHub Pages (`Hong98/seni-repo`) trong workflow Release.
+
+## v0.1.3 — 2026-12-18 01:06 UTC
+- Bổ sung hướng dẫn cài đặt từ file `.deb` / `.rpm` và cách thêm kho gói APT / DNF Repo vào `README.md`.
+
+## v0.1.2 — 2026-12-18 00:52 UTC
+- Thiết lập đóng gói chuẩn `.deb` (Ubuntu/Debian) & `.rpm` (AlmaLinux/RHEL) bằng `nFPM` kèm script `postinstall` và `preremove`.
+- Cập nhật GitHub Actions workflow tự động build binary, `.deb` và `.rpm` khi phát hành bản mới.
+
+## v0.1.1 — 2026-12-18 00:20 UTC
+- Mở rộng `install.sh` hỗ trợ đa distro Linux (Debian, Rocky, CentOS, Fedora, Arch, openSUSE, Alpine) và OpenRC bên cạnh `systemd`.
+- Bổ sung mở port firewall tự động qua `iptables` khi hệ thống không sử dụng `ufw` hoặc `firewalld`.
+
+## v0.1.0 — 2026-12-17 23:55 UTC
+- Khởi tạo ứng dụng giám sát hệ thống Linux (`seni`) viết bằng Go, hỗ trợ Ubuntu & AlmaLinux.
+- Tích hợp giao diện Web UI xem thông số Host, CPU, RAM & Swap, Ổ lưu trữ và Mạng realtime.
+- Tự động cấp port 4 số ngẫu nhiên, đăng nhập tài khoản `Admin` với mật khẩu ngẫu nhiên và cho phép đổi Port & Mật khẩu trên Dashboard.
+- Bổ sung `install.sh` tự kiểm tra hệ thống, cài đặt `systemd` service và mở port firewall (`ufw` / `firewalld`).

@@ -1,5 +1,23 @@
 # Changelog
 
+## v0.22.6 — 2026-12-22 11:19 UTC
+- Sửa lỗi mục **Cập nhật OS (`apt-get`)**: bổ sung cờ `--with-new-pkgs` để nâng cấp được các gói kernel mới (không bị `kept back` như `linux-oracle`), đồng thời phát hiện và báo cảnh báo chính xác nếu vẫn còn gói `not upgraded` thay vì báo thành công sai.
+
+## v0.22.5 — 2026-12-22 11:13 UTC
+- Tăng cỡ chữ gốc trên giao diện di động từ `14px` lên `15px` (`frontend/src/index.css`), giữ nguyên `18px` trên màn hình PC.
+
+## v0.22.4 — 2026-12-22 11:12 UTC
+- Sửa lỗi nhận diện và xóa rule `iptables` có thêm tùy chọn như `-m state --state NEW` hoặc `--comment` (ví dụ rule Port 22 SSH mặc định) trong mục **Tường lửa**.
+
+## v0.22.3 — 2026-12-22 11:08 UTC
+- Gộp khung mở cổng và hiển thị bảng **Tường lửa** thành các hàng ngang đồng bộ trên cả PC và di động.
+
+## v0.22.2 — 2026-12-22 11:03 UTC
+- Thiết kế lại giao diện **Tường lửa**: phân tách rõ **Cổng / Mục tiêu**, **Giao thức** (`TCP`/`UDP`), **Hành động** (`Cho phép`/`Chặn`/`Giới hạn`), **Nguồn**, nhãn dịch vụ phổ biến (`SSH`, `HTTP`, `HTTPS`...), thêm ô tìm kiếm/lọc rule, hiển thị dạng thẻ gọn trên di động và gom nút xóa vào menu **3 chấm (`⋮`)**.
+
+## v0.22.1 — 2026-12-22 10:59 UTC
+- Gom các nút thao tác (`Start`, `Restart`, `Stop`, `Logs`) trong mục **Dịch vụ Hệ thống (Systemd)** vào menu **3 chấm (`⋮`)** nằm cùng hàng bên phải trên cả PC và di động.
+
 ## v0.22.0 — 2026-12-22 10:28 UTC
 - Bổ sung tích hợp **Redis Cache & Log** (thuần Go RESP client, không thêm dependency ngoài) nhằm **giảm ghi xuống SSD**:
   - Chuyển lưu **Audit Log** (`seni:audit:logs`), báo cáo **Docker Image Updates** (`seni:docker:updates`) và cache **Docker Status** (`seni:docker:status`) sang Redis / RAM (tự fallback RAM khi mất kết nối Redis, không ghi dồn xuống SSD).

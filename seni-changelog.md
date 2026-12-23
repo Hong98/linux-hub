@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.23.3 — 2026-12-23 05:00 UTC
+- Bổ sung tính năng **Chống quét cổng (Anti-Port-Scan)** thành tab con trong mục **Tường lửa**: dùng chain riêng `SENI_PORTSCAN` trên `iptables` (module `conntrack` & `recent`) để bắt gói quét bất thường (`NULL`, `XMAS`, `FIN`, `SYN-FIN`) và kết nối dồn dập vượt ngưỡng; hỗ trợ Whitelist IP/CIDR, tự động chặn/gỡ chặn theo thời hạn, gỡ chặn thủ công, lưu nhật ký vào Redis/RAM và cảnh báo Telegram.
+
+## v0.23.2 — 2026-12-23 04:50 UTC
+- Cố định thang đo `0% – 100%` (các mốc `0%`, `25%`, `50%`, `75%`, `100%`) cho tất cả biểu đồ phần trăm tài nguyên ở **Tổng quan** và **Lịch sử Tài nguyên**.
+
+## v0.23.1 — 2026-12-23 04:45 UTC
+- Giới hạn phần nhật ký thay đổi (Changelog) trong **Cài đặt → Cập nhật Seni** chỉ hiển thị **2 phiên bản gần nhất**.
+
 ## v0.23.0 — 2026-12-23 04:27 UTC
 - **Giám sát & Nhật ký Hệ thống:**
   - Bổ sung mục **Nhật ký & Giám sát** với 3 tab con: **Nhật ký Hệ thống** (`journalctl`, `dmesg`, `auth.log`, `syslog`, `kern.log` kèm lọc unit, mức độ, thời gian, từ khóa), **Giám sát Uptime** (HTTP/TCP/Ping tự động mỗi 60 giây, cảnh báo Telegram khi đổi trạng thái, biểu đồ lịch sử 20 lần kiểm tra) và **Lịch sử Tài nguyên** (biểu đồ CPU/RAM/Disk và mạng 24h / 7 ngày / 30 ngày, ưu tiên lưu Redis hạn chế ghi SSD).

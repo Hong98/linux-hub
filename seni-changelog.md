@@ -1,5 +1,31 @@
 # Changelog
 
+## v0.24.0 — 2026-12-23 11:53 UTC
+- **Gia cố Xác thực & Phiên đăng nhập:**
+  - Chặn **CSWSH** trên `/api/ws/terminal`: kiểm tra chặt `Origin` khớp `Host` và bắt buộc one-time ticket qua `POST /api/ws/ticket` trước khi mở WebSocket.
+  - Bổ sung **Rate Limiting** (5 lần sai khóa 5 phút theo IP), ghi nhật ký Audit khi đăng nhập / đổi mật khẩu / tắt 2FA thất bại, chống **TOTP Replay** bằng so sánh hằng thời gian, yêu cầu mật khẩu hiện tại khi tắt 2FA và nâng độ dài mật khẩu tối thiểu lên **8 ký tự**.
+  - Thu hồi token phía server khi đăng xuất; tự động xoay vòng `SessionKey` khi đổi hoặc reset mật khẩu (đăng xuất mọi phiên cũ); hỗ trợ `Secure` cookie qua HTTPS / Reverse Proxy và ẩn `username` khi chưa đăng nhập.
+- **Bảo mật HTTP, TLS & Secrets:**
+  - Thêm Security Headers (`X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `CSP`, `HSTS`), kiểm tra `Origin`/`Referer` cho mọi request thay đổi dữ liệu và giới hạn body (`MaxBytesReader`).
+  - Hỗ trợ tùy chọn `bind_addr` và TLS (`--bind`, `--tls-cert`, `--tls-key` hoặc trong `config.json`), cảnh báo khi chạy HTTP công khai trên `0.0.0.0`.
+  - Che (mask) `bot_token` Telegram và mật khẩu Redis trong `GET /api/settings`; hỗ trợ `seni password --stdin`; bỏ nhánh fallback cố định trong `GenerateRandomPassword`.
+- **Phòng chống Injection, Giải nén an toàn & Hardening:**
+  - Siết regex loại bỏ dấu `-` ở đầu và bổ sung `--` cho các lệnh hệ thống (`systemctl`, `docker`, `ping`, `traceroute`, `tracepath`, `rclone`, `tail`); kiểm tra đầu vào cho Uptime và chặn `\r\n` khi sinh file `.service`.
+  - Giới hạn dung lượng giải nén (chống Zip/Tar Bomb), loại bỏ bit **Setuid / Setgid / Sticky**, kiểm tra chống symlink traversal khi giải nén / upload / restore; chuyển Basic Auth Nginx từ SHA-1 sang **SHA-512 crypt (`$6$`) / bcrypt**.
+  - Chặn SSRF trong `fetchBearerFromWWWAuth`, bật lại xác thực TLS cho Uptime HTTP check, gia cố Redis (`SCAN`, giới hạn buffer RESP, hỗ trợ TLS).
+  - Siết quyền tệp log / cache (`0600` / `0700`), bỏ `sh -c` trong `StartSeniUpdate`, mặc định bind `127.0.0.1` cho `seni dev on` (thêm `--public` khi cần mở ra ngoài).
+  - Tạo & xác minh `SHA256SUMS.txt` khi tự cập nhật và cài đặt qua `install.sh`; ghim phiên bản `garble@v0.18.0` và `nfpm@v2.49.2` trong `Makefile` và GitHub Actions.
+  - Dọn bộ nhớ `psSeenLog`, tính động vị trí chèn rule trong `SENI_PORTSCAN`, giới hạn `BanMinutes` và escape Markdown khi gửi cảnh báo Telegram.
+
+## v0.23.6 — 2026-12-23 07:48 UTC
+- Đổi công tắc bật/tắt **Chống quét cổng** sang nút bấm rõ ràng (**Bật bảo vệ** / **Tắt bảo vệ**).
+
+## v0.23.5 — 2026-12-23 07:42 UTC
+- Thêm mục con **Danh sách Rules** và **Chống quét cổng** vào submenu bên trái của **Tường lửa**, đồng bộ hai chiều với thanh tab ngang.
+
+## v0.23.4 — 2026-12-23 07:39 UTC
+- Tối ưu màn hình **Đăng nhập** trên di động: chuyển sang `h-dvh` (`fixed inset-0 overscroll-none`) để không bị cuộn dư khi nội dung đã vừa màn hình (chỉ cuộn khi bàn phím mở hoặc màn hình quá thấp), đồng thời bổ sung nền gradient màu nhẹ dịu cho cả chế độ Sáng và Tối.
+
 ## v0.23.3 — 2026-12-23 05:00 UTC
 - Bổ sung tính năng **Chống quét cổng (Anti-Port-Scan)** thành tab con trong mục **Tường lửa**: dùng chain riêng `SENI_PORTSCAN` trên `iptables` (module `conntrack` & `recent`) để bắt gói quét bất thường (`NULL`, `XMAS`, `FIN`, `SYN-FIN`) và kết nối dồn dập vượt ngưỡng; hỗ trợ Whitelist IP/CIDR, tự động chặn/gỡ chặn theo thời hạn, gỡ chặn thủ công, lưu nhật ký vào Redis/RAM và cảnh báo Telegram.
 

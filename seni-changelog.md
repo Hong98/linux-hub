@@ -1,5 +1,21 @@
 # Changelog
 
+## v0.23.0 — 2026-12-23 04:27 UTC
+- **Giám sát & Nhật ký Hệ thống:**
+  - Bổ sung mục **Nhật ký & Giám sát** với 3 tab con: **Nhật ký Hệ thống** (`journalctl`, `dmesg`, `auth.log`, `syslog`, `kern.log` kèm lọc unit, mức độ, thời gian, từ khóa), **Giám sát Uptime** (HTTP/TCP/Ping tự động mỗi 60 giây, cảnh báo Telegram khi đổi trạng thái, biểu đồ lịch sử 20 lần kiểm tra) và **Lịch sử Tài nguyên** (biểu đồ CPU/RAM/Disk và mạng 24h / 7 ngày / 30 ngày, ưu tiên lưu Redis hạn chế ghi SSD).
+- **Dọn dẹp & Tối ưu Lưu trữ:**
+  - Bổ sung tab **Phân tích Ổ đĩa** (duyệt dung lượng thư mục kiểu `ncdu`) và **Dọn rác Hệ thống** 1 chạm (APT cache, `journalctl` > 7 ngày, `/tmp` > 7 ngày, Docker prune) trong **Tiện ích Hệ thống**.
+- **Tự động hóa & Dịch vụ Nền:**
+  - Nâng cấp **Sao lưu (Backup)** với lịch tự động định kỳ, xoay vòng giữ N bản mới nhất, thông báo Telegram và đẩy lên Cloud qua `rclone` (S3/R2/Drive).
+  - Nâng cấp **Dịch vụ (Systemd)** cho phép tạo mới, chỉnh sửa file `.service` (`daemon-reload`, `enable`/`start`) và xóa service tùy chỉnh trực tiếp trên web.
+  - Bổ sung mục **SSL & `.env`** theo dõi thời hạn chứng chỉ SSL toàn máy chủ (`/etc/letsencrypt/live`, `/etc/nginx/ssl`) và quản lý tập trung các tệp `.env` (lưu quyền `0600`).
+
+## v0.22.8 — 2026-12-22 13:02 UTC
+- Sửa lỗi xung đột khóa APT (`Could not get lock /var/lib/apt/lists/lock`) khi kiểm tra và nâng cấp hệ thống đồng thời: khóa tuần tự `apt-get update` bằng `aptCheckMu`, bỏ qua khi đang nâng cấp OS, tự chờ tiến trình `apt`/`dpkg` khác giải phóng lock và bổ sung `-o DPkg::Lock::Timeout=120`.
+
+## v0.22.7 — 2026-12-22 12:58 UTC
+- Sửa lỗi **Cập nhật OS** làm gián đoạn `dpkg` (`half-configured`) khi `apt-get upgrade` nâng cấp chính gói `seni`: tách tiến trình nâng cấp hệ thống chạy độc lập qua `systemd-run --no-block` (kèm fallback `Setsid`) và lưu nhật ký/trạng thái ra file để không bị tắt khi `seni.service` khởi động lại.
+
 ## v0.22.6 — 2026-12-22 11:19 UTC
 - Sửa lỗi mục **Cập nhật OS (`apt-get`)**: bổ sung cờ `--with-new-pkgs` để nâng cấp được các gói kernel mới (không bị `kept back` như `linux-oracle`), đồng thời phát hiện và báo cảnh báo chính xác nếu vẫn còn gói `not upgraded` thay vì báo thành công sai.
 

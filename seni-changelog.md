@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.24.8 — 2026-12-24 19:44 +07
+- Cải thiện hiển thị **Địa chỉ IP** trong tab **Tổng quan**:
+  - Lọc bỏ các interface ảo (`docker*`, `br-*`, `veth*`, `cni*`, `flannel*`, `virbr*`, `podman*`, `tun*`, `tap*`) để không còn hiện IP cầu nối Docker (`172.17.0.1`).
+  - Bổ sung lấy **IP Public** bất đồng bộ kèm cache 30 phút (qua `api.ipify.org` / `ifconfig.me/ip`), hiển thị rõ nhãn **Public** và **Nội bộ** trên từng dòng riêng (không trùng lặp khi IP trùng nhau).
+
+## v0.24.7 — 2026-12-24 19:41 +07
+- Hiển thị mỗi **Địa chỉ IP** trên một dòng riêng ở thẻ thông tin máy chủ trong tab **Tổng quan** (bỏ `truncate`) để không bị ẩn khi máy chủ có từ 2 IP trở lên.
+
+## v0.24.6 — 2026-12-24 19:39 +07
+- Sửa lỗi đăng nhập trên **Seni dev server** (`Yêu cầu bị từ chối do nguồn gốc (Origin) không hợp lệ`): đổi cấu hình Vite proxy trong `frontend/vite.config.ts` sang `changeOrigin: false` và bật `xfwd: true` để giữ nguyên header `Host` gốc và chuyển tiếp `X-Forwarded-*` (tương thích kiểm tra CSRF & WebSocket mà không giảm bảo mật backend).
+
 ## v0.24.5 — 2026-12-24 19:22 +07
 - **Gia cố Bảo mật Vòng 3:**
   - Siết quyền lưu `docker-compose.yml` về `0600` trong thư mục `0700` và tệp nén tạo bởi `CompressFileEntry` (`.zip` / `.tar.gz`) về `0600`.

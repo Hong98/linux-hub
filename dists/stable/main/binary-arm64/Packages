@@ -1,13 +1,13 @@
 Package: seni
-Version: 0.24.0
+Version: 0.24.2
 Architecture: arm64
 Maintainer: Hồng Kaka <hong98@cui.vn>
-Installed-Size: 25088
-Filename: pool/main/seni_0.24.0_arm64.deb
-Size: 10685902
-MD5sum: 7d9dffbef500f357a9c0ed2fcc84c4f6
-SHA1: 5cb089f2e553f69145890fb7884e4d6e2ec45ccb
-SHA256: e562b5f5a5662f439421cddc467b0df592d3e2693d449e7b4d99be2a95c0b7ad
+Installed-Size: 25216
+Filename: pool/main/seni_0.24.2_arm64.deb
+Size: 10738166
+MD5sum: d592fcb8ed09a54824c0d3b601859a0d
+SHA1: 4aa2050560a3b3fdfea659043d867dc539007da1
+SHA256: 232ab738e03020fa76bf507ecbf85e84c9c263e7c762395934e3159a7d2b3164
 Section: admin
 Priority: optional
 Homepage: https://github.com/Hong98/seni

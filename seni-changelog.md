@@ -1,5 +1,20 @@
 # Changelog
 
+## v0.24.5 — 2026-12-24 19:22 +07
+- **Gia cố Bảo mật Vòng 3:**
+  - Siết quyền lưu `docker-compose.yml` về `0600` trong thư mục `0700` và tệp nén tạo bởi `CompressFileEntry` (`.zip` / `.tar.gz`) về `0600`.
+  - Bổ sung ghi **Audit Log** cho các thao tác đặc quyền: `process.kill`, `firewall.allow` / `delete`, `files.delete`, `cron.add` / `delete`, `ssh.key.add` / `delete`, `user.*`, `settings.telegram` và `system.reboot`.
+  - Chống timing side-channel ở `handleLogin` (luôn chạy so sánh `bcrypt` giả khi sai username).
+  - Bỏ qua symlink khi `ChmodFileEntry` chạy đệ quy; gọi `filepath.EvalSymlinks` khi đọc log Nginx để đảm bảo tệp thực nằm trong `/var/log/`.
+  - Bổ sung `script-src 'self'` vào header `CSP`, giới hạn đọc `checkLatestFromAPTRepo` (2 MiB) và lấy dòng cuối cùng khác rỗng làm `newID` trong `RecreateContainer`.
+
+## v0.24.4 — 2026-12-24 13:43 +07
+- Bổ sung chức năng **Sửa (Recreate) Container Docker** an toàn ngay trên tab **Docker → Containers**:
+  - Thêm API `GET /api/docker/inspect` và `POST /api/docker/recreate` đọc đầy đủ cấu hình hiện tại (`name`, `image`, `command`, `ports`, `volumes`, `env`, `restart`, `network`).
+  - Bảo toàn dữ liệu trong toàn bộ **Volumes** (cả named volume và anonymous volume) & **Bind mounts**, đồng thời giữ nguyên cấu hình mạng (`network_mode` / networks).
+  - Kiểm tra hợp lệ cấu hình mới trước khi dừng container cũ; đổi tên bản cũ làm dự phòng trước khi tạo lại, **tự động khôi phục (rollback)** bản cũ nếu tạo mới thất bại và chỉ xóa container dự phòng không kèm `-v` khi thành công.
+  - Thêm nút **Sửa (Recreate)** vào menu thao tác từng container trên giao diện kèm ghi chú rõ ràng và nhật ký Audit (`docker.recreate`).
+
 ## v0.24.3 — 2026-12-24 08:06 +07
 - Bổ sung ô **Command / Args** trong hộp thoại **Tạo Container mới** (mục **Docker**), cho phép truyền tham số khởi chạy sau tên image (ví dụ `-tou-accept -email ... -pass "..." -device ...`); tách tham số an toàn không qua shell, hỗ trợ dấu nháy đơn / nháy kép và ký tự thoát.
 

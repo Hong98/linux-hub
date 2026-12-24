@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.24.3 — 2026-12-24 08:06 +07
+- Bổ sung ô **Command / Args** trong hộp thoại **Tạo Container mới** (mục **Docker**), cho phép truyền tham số khởi chạy sau tên image (ví dụ `-tou-accept -email ... -pass "..." -device ...`); tách tham số an toàn không qua shell, hỗ trợ dấu nháy đơn / nháy kép và ký tự thoát.
+
 ## v0.24.2 — 2026-12-24 07:22 +07
 - **Gia cố Bảo mật Vòng 2:**
   - Chống bypass **Rate Limit** qua giả mạo `X-Forwarded-For`: ưu tiên `X-Real-IP` từ proxy tin cậy và duyệt ngược từ cuối `X-Forwarded-For` để lấy IP công khai thực.

@@ -1,5 +1,37 @@
 # Changelog
 
+## v0.26.0 — 2026-12-25 20:13 +07
+- **Tiến trình tải Docker Image trực tiếp (Live Pull Progress):**
+  - Bổ sung backend [docker_pull.go](internal/sysadmin/docker_pull.go) và endpoint `POST /api/docker/images/pull/start`, `GET /api/docker/images/pull/status` kết nối trực tiếp Docker Engine Unix socket (`/var/run/docker.sock`) để đọc tiến độ từng layer theo thời gian thực (tự fallback sang `docker pull` CLI nếu không mở được socket).
+  - Hiển thị thanh tiến trình `%`, dung lượng đã tải / tổng (`formatBytes`), số layer hoàn tất và nhật ký trực tiếp ngay trong hộp thoại **Tìm & Tải Image** lẫn phía trên bảng **Danh sách Images**.
+
+## v0.25.9 — 2026-12-25 20:10 +07
+- Bổ sung cột **Ngày tải** trong danh sách **Docker Images** (lấy trường `CreatedAt` từ `docker images` và định dạng `dd/MM/yyyy HH:mm` theo giờ địa phương).
+
+## v0.25.8 — 2026-12-25 20:07 +07
+- Việt hóa chuỗi trạng thái và thời gian tương đối trả về từ Docker CLI trong mục **Docker** (ví dụ `Up 4 days` → `Đang chạy 4 ngày`, `Exited (0) 2 hours ago` → `Đã dừng (0) 2 giờ trước`, `4 days ago` → `4 ngày trước`, `running(2)` → `Đang chạy (2)`).
+
+## v0.25.7 — 2026-12-25 20:05 +07
+- Đổi nhãn thao tác `Dòng lệnh (Console)` thành `Console` cho gọn trong mục **Docker**.
+
+## v0.25.6 — 2026-12-25 20:03 +07
+- Việt hóa toàn bộ các nhãn tiếng Anh trong mục **Docker**: thao tác Container (`Khởi động`, `Dòng lệnh (Console)`, `Khởi động lại`, `Dừng`, `Sửa (Tạo lại)`, `Nhật ký`), thao tác Compose (`Khởi chạy`, `Khởi động lại`, `Dừng (Down)`, `Nhật ký`), tiêu đề cột (`Cổng`, `Điểm gắn`, `Phạm vi`), biểu mẫu tạo/sửa Container, chi tiết Image, tìm & tải Image từ Docker Hub và hộp thoại Dọn dẹp Docker.
+
+## v0.25.5 — 2026-12-25 19:54 +07
+- Gỡ nhãn **Live** ở thẻ **Mạng (Network)** trong tab **Tổng quan**.
+
+## v0.25.4 — 2026-12-25 19:51 +07
+- Chuyển mục **Cập nhật OS** vào bên trong **Cài đặt**, đặt phía trên **Cập nhật Seni** (đồng thời hỗ trợ chuyển hướng tự động nếu phiên trước đang lưu tab `updates`).
+
+## v0.25.3 — 2026-12-25 19:37 +07
+- Áp dụng nền công nghệ Linux phiên bản tối giản (lưới kỹ thuật mờ và ánh sáng nền `emerald`/`cyan` dịu nhẹ, không kèm text 4 góc hay scanline) cho toàn bộ **Dashboard**, kết hợp hiệu ứng mờ nhẹ (`backdrop-blur-md`) trên `sidebar` và `header` để đồng bộ với màn hình **Đăng nhập** mà vẫn dễ đọc dữ liệu.
+
+## v0.25.2 — 2026-12-25 19:33 +07
+- Thiết kế lại nền màn hình **Đăng nhập** mang phong cách công nghệ Linux: lưới kỹ thuật mờ, ánh sáng nền xanh terminal (`emerald`/`cyan`), họa tiết scanline dịu mắt ở chế độ tối, dòng lệnh hệ thống (`uname`, `systemctl`, `ss`, `ufw`) cùng thanh trạng thái terminal `seni@linux:~$ ./login --secure`.
+
+## v0.25.1 — 2026-12-25 19:31 +07
+- Bổ sung nút hiển thị / ẩn mật khẩu (biểu tượng mắt) trong ô nhập mật khẩu ở màn hình **Đăng nhập**.
+
 ## v0.25.0 — 2026-12-25 18:05 +07
 - **Cài đặt HTTPS (TLS) & Địa chỉ Bind:** Bổ sung cấu hình `bind_addr`, `tls_cert`, `tls_key` ngay trong tab **Cài đặt** (kèm kiểm tra cặp chứng chỉ/khóa X.509 và nút nhanh `Bind 127.0.0.1`).
 - **Cảnh báo Telegram Đăng nhập Web UI:** Thêm tùy chọn `notify_auth_events` gửi thông báo bất đồng bộ khi đăng nhập thành công hoặc bị khóa tạm do rate-limit.

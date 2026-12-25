@@ -1,5 +1,21 @@
 # Changelog
 
+## v0.25.0 — 2026-12-25 18:05 +07
+- **Cài đặt HTTPS (TLS) & Địa chỉ Bind:** Bổ sung cấu hình `bind_addr`, `tls_cert`, `tls_key` ngay trong tab **Cài đặt** (kèm kiểm tra cặp chứng chỉ/khóa X.509 và nút nhanh `Bind 127.0.0.1`).
+- **Cảnh báo Telegram Đăng nhập Web UI:** Thêm tùy chọn `notify_auth_events` gửi thông báo bất đồng bộ khi đăng nhập thành công hoặc bị khóa tạm do rate-limit.
+- **Docker Cập nhật & Recreate (1 chạm):** Bổ sung endpoint `POST /api/docker/images/update-recreate` và thao tác trên menu image để tự động pull bản mới & Recreate các container dùng image đó (giữ nguyên dữ liệu/cấu hình).
+- **Cron Chạy ngay & Xem Output:** Bổ sung endpoint `POST /api/cron/run` (giới hạn 60 giây, output tối đa 32 KB), nút **Chạy ngay** và **Log** để xem kết quả lần chạy gần nhất bằng `LogsDialog`.
+- **Chống quét cổng — Chặn IP thủ công:** Bổ sung endpoint `POST /api/firewall/portscan/ban` và biểu mẫu thêm IP vào danh sách chặn thủ công (hỗ trợ lý do & thời hạn phút hoặc vĩnh viễn).
+
+## v0.24.11 — 2026-12-25 07:15 +07
+- Sắp xếp lại thẻ thông tin máy chủ ở tab **Tổng quan**: đưa **Thời gian hoạt động** & **Cổng truy cập** lên trước và chuyển ô **Địa chỉ IP** xuống cuối.
+
+## v0.24.10 — 2026-12-25 07:08 +07
+- Tối ưu bố cục thẻ thông tin máy chủ trên di động ở tab **Tổng quan**: cho ô **Địa chỉ IP** chiếm trọn hàng (`col-span-2 lg:col-span-1`) kèm `whitespace-nowrap` để cả 2 IP cùng kích thước `text-sm` hiển thị thẳng hàng, không bị ngắt số; đưa **Thời gian hoạt động** và **Cổng truy cập** nằm cân đối cùng hàng bên dưới.
+
+## v0.24.9 — 2026-12-24 20:32 +07
+- Đồng bộ kích thước chữ (`text-sm font-semibold`) giữa **IP Public** và **IP Nội bộ** trên tab **Tổng quan**.
+
 ## v0.24.8 — 2026-12-24 19:44 +07
 - Cải thiện hiển thị **Địa chỉ IP** trong tab **Tổng quan**:
   - Lọc bỏ các interface ảo (`docker*`, `br-*`, `veth*`, `cni*`, `flannel*`, `virbr*`, `podman*`, `tun*`, `tap*`) để không còn hiện IP cầu nối Docker (`172.17.0.1`).

@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.26.2 — 2026-12-25 20:29 +07
+- Chuyển thanh tiến trình tải **Docker Image** sang **popup** chỉ mở khi bấm tải image (hoặc khi có tiến trình đang chạy), gỡ thanh trạng thái cố định trên bảng **Danh sách Images** để không còn tự hiện lại sau khi bấm **Ẩn / Đóng**.
+
+## v0.26.1 — 2026-12-25 20:26 +07
+- Sửa cột **Ngày tải** trong danh sách **Docker Images** để hiển thị đúng thời điểm tải / gắn tag image trên máy chủ thay vì ngày build của image: lấy từ `Metadata.LastTagTime` qua `docker image inspect` kết hợp lịch sử pull do Seni tự lưu tại `/var/lib/seni/docker_pull_times.json` (chỉ fallback sang `created_at` nếu không có dữ liệu).
+
 ## v0.26.0 — 2026-12-25 20:13 +07
 - **Tiến trình tải Docker Image trực tiếp (Live Pull Progress):**
   - Bổ sung backend [docker_pull.go](internal/sysadmin/docker_pull.go) và endpoint `POST /api/docker/images/pull/start`, `GET /api/docker/images/pull/status` kết nối trực tiếp Docker Engine Unix socket (`/var/run/docker.sock`) để đọc tiến độ từng layer theo thời gian thực (tự fallback sang `docker pull` CLI nếu không mở được socket).
